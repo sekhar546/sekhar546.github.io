@@ -2,7 +2,7 @@
 
 ## Brand Identity
 
-- **Role**: Lead Data Engineer | Architecture & Modern Data Platforms
+- **Role**: Data Architect & Lead Data Engineer | Regulated Data Platforms & AWS/Snowflake Lakehouse
 - **Tone**: Technical, precise, confident, approachable
 - **Audience**: Data engineering recruiters, hiring managers, technical peers
 

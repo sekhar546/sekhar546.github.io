@@ -11,7 +11,7 @@ const schemaJson = JSON.stringify([
     name: "Raja Sekhar Reddy Gajjala",
     givenName: "Raja Sekhar",
     familyName: "Reddy Gajjala",
-    jobTitle: "Lead Data Engineer",
+    jobTitle: resume.title,
     email: "shekhar.rj@gmail.com",
     telephone: "+1 (437) 322-9719",
     url: siteUrl,
@@ -23,6 +23,9 @@ const schemaJson = JSON.stringify([
       "Snowflake", "Amazon Web Services", "Microsoft Azure", "PySpark",
       "Apache Spark", "dbt", "Data Engineering", "Cloud Architecture",
       "ETL", "Data Warehousing", "Apache Iceberg", "Databricks",
+      "Lakehouse Architecture", "Medallion Architecture", "AWS Glue",
+      "Amazon Redshift", "Dimensional Modeling", "Data Governance",
+      "GitHub Copilot Agents", "RAG",
     ],
     workLocation: { "@type": "City", name: "Toronto" },
     alumniOf: {
@@ -50,20 +53,20 @@ const schemaJson = JSON.stringify([
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Raja Sekhar Reddy Gajjala — Lead Data Engineer specializing in Snowflake, AWS, Azure, and Cloud Data Architecture with 14 years of experience across healthcare, insurance, and banking." />
-    <meta name="keywords" content="Lead Data Engineer, Data Architect, Snowflake, AWS, Azure, PySpark, dbt, Data Engineering, Cloud Architecture, ETL" />
+    <meta name="description" content="Portfolio of Raja Sekhar Reddy Gajjala — Data Architect & Lead Data Engineer with 14+ years building regulated data platforms on AWS and Snowflake across banking and healthcare." />
+    <meta name="keywords" content="Data Architect, Lead Data Engineer, AWS Lakehouse, Medallion Architecture, Snowflake, Apache Iceberg, AWS Glue, Amazon Redshift, PySpark, dbt Core, Data Governance, RAG" />
     <meta name="author" content="Raja Sekhar Reddy Gajjala" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={siteUrl} />
 
-    <meta property="og:title" content="Raja Sekhar Reddy Gajjala | Lead Data Engineer" />
-    <meta property="og:description" content="14 years architecting enterprise data platforms on Snowflake, AWS, and Azure across healthcare, insurance, and banking." />
+    <meta property="og:title" content="Raja Sekhar Reddy Gajjala | Data Architect & Lead Data Engineer" />
+    <meta property="og:description" content="14+ years building regulated data platforms on AWS and Snowflake across banking and healthcare — lakehouse & medallion design, governance, and AI-assisted engineering." />
     <meta property="og:url" content={siteUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Raja Sekhar Reddy Gajjala | Lead Data Engineer" />
-    <meta name="twitter:description" content="14 years architecting enterprise data platforms on Snowflake, AWS, and Azure." />
+    <meta name="twitter:title" content="Raja Sekhar Reddy Gajjala | Data Architect & Lead Data Engineer" />
+    <meta name="twitter:description" content="14+ years building regulated data platforms on AWS and Snowflake across banking and healthcare." />
 
     <script type="application/ld+json" set:html={schemaJson}></script>
 
@@ -72,7 +75,7 @@ const schemaJson = JSON.stringify([
     <script data-goatcounter="https://sekhar546.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BE%3C/text%3E%3C/svg%3E" />
-    <title>{title ?? `${resume.name} | Lead Data Engineer`}</title>
+    <title>{title ?? `${resume.name} | ${resume.title}`}</title>
   </head>
   <body class="bg-surface-dark text-text min-h-screen font-body">
     <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:outline-none">
