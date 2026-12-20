@@ -37,6 +37,20 @@ import { resume } from "../data/resume";
             </div>
           </div>
         ))}
+        {resume.languages && resume.languages.length > 0 && (
+          <div class="bg-surface-light rounded-xl p-5 border transition-all" style="border-color:rgba(255,255,255,0.06);">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <span class="font-heading text-xs font-semibold uppercase tracking-wider text-text-dim mr-1">
+                Languages
+              </span>
+              {resume.languages.map((lang) => (
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:4px 12px;border-radius:9999px;background:rgba(0,245,255,0.08);color:#00F5FF;border:1px solid rgba(0,245,255,0.2);">
+                  {lang}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </div>

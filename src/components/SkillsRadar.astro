@@ -1,26 +1,8 @@
 ---
 import { resume } from "../data/resume";
 
-const radarLabels = ["Cloud", "Warehousing", "ETL / Pipelines", "Streaming", "Governance", "AI / ML"];
-
-function computeRadarData() {
-  const groups = { ...resume.skills };
-  const cloudScores = groups["Cloud & Data Platforms"]?.map((s) => s.level) ?? [];
-  const engScores = groups["Data Engineering & AI"]?.map((s) => s.level) ?? [];
-
-  const avg = (arr) => Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
-
-  return [
-    avg(cloudScores),
-    avg([cloudScores[2] ?? 0, cloudScores[3] ?? 0]),
-    avg([...cloudScores, ...engScores]),
-    cloudScores[0] ?? 4,
-    cloudScores[4] ?? 4,
-    engScores[4] ?? 3,
-  ];
-}
-
-const radarData = computeRadarData();
+const radarLabels = resume.radar.labels;
+const radarData = resume.radar.values;
 ---
 
 <section id="skills" class="py-20">
@@ -59,9 +41,29 @@ const radarData = computeRadarData();
       ))}
     </div>
 
+    <div class="mt-10 bg-surface-light rounded-xl p-6 border border-border">
+      <h3 class="font-heading font-semibold text-heading mb-5 text-center">Core Competencies & Stack</h3>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {resume.skillCategories.map((group) => (
+          <div class="p-4 rounded-lg bg-surface-dark/60 border border-border">
+            <h4 class="font-heading text-xs font-semibold uppercase tracking-wider mb-3" style="color:#AAFF00;">
+              {group.category}
+            </h4>
+            <div class="flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span class="px-2 py-1 text-[11px] leading-snug rounded bg-surface-light text-text-muted border border-border">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
     <div class="mt-12 bg-surface-light rounded-xl p-6 border border-border max-w-md mx-auto">
       <h3 class="font-heading font-semibold text-heading mb-4 text-center">Skills Radar</h3>
-      <canvas id="skillsRadar" width="400" height="400" class="max-w-xs mx-auto" data-radar={JSON.stringify(radarData)}></canvas>
+      <canvas id="skillsRadar" width="400" height="400" class="max-w-xs mx-auto" data-labels={JSON.stringify(radarLabels)} data-radar={JSON.stringify(radarData)}></canvas>
     </div>
   </div>
 </section>
@@ -76,11 +78,12 @@ const radarData = computeRadarData();
       }
 
       const data = JSON.parse(canvas.dataset.radar);
+      const labels = JSON.parse(canvas.dataset.labels);
 
     new Chart(canvas, {
       type: "radar",
       data: {
-        labels: ["Cloud", "Warehousing", "ETL / Pipelines", "Streaming", "Governance", "AI / ML"],
+        labels,
         datasets: [{
           label: "Proficiency",
           data,
