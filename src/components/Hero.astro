@@ -25,7 +25,7 @@ const kpiColors = [
       <!-- Eyebrow -->
       <div class="flex items-center gap-3 justify-center md:justify-start mb-5 reveal">
         <div style="width:28px;height:2px;background:linear-gradient(90deg,#00F5FF,#FF0090);box-shadow:0 0 8px rgba(0,245,255,0.5);border-radius:1px;flex-shrink:0;"></div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#00F5FF;">Lead Data Engineer · Toronto, ON</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#00F5FF;">{resume.title} · {resume.location}</span>
       </div>
 
       <!-- Typing animation -->
@@ -43,18 +43,12 @@ const kpiColors = [
 
       <!-- Role line -->
       <p class="reveal" style="animation-delay:150ms;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5A5A80;letter-spacing:0.5px;margin-bottom:20px;">
-        {resume.stats[0].value}{resume.stats[0].suffix} experience · AWS · Snowflake · Databricks · Lakehouse
+        {resume.stats[0].value}{resume.stats[0].suffix} years · AWS Lakehouse · Snowflake · Medallion · AI Engineering
       </p>
 
       <!-- Tech badges -->
       <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-8 reveal" style="animation-delay:200ms;">
-        {[
-          { label: "Redshift",  r:"0,245,255"   },
-          { label: "PySpark",   r:"255,77,170"  },
-          { label: "dbt Core",  r:"170,255,0"   },
-          { label: "Lakehouse", r:"170,102,255" },
-          { label: "Airflow",   r:"255,255,255" },
-        ].map(b => (
+        {resume.heroBadges.map((b) => (
           <span style={`font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;padding:4px 11px;border-radius:20px;letter-spacing:1.2px;text-transform:uppercase;background:rgba(${b.r},0.1);color:rgb(${b.r});border:1px solid rgba(${b.r},0.25);`}>
             {b.label}
           </span>
@@ -143,15 +137,17 @@ const kpiColors = [
     function animateCounter(el) {
       const raw = el.dataset.target;
       const suffix = el.dataset.suffix ?? "";
-      const numMatch = String(raw).match(/([^\d]*)(\d+)(.*)/);
+      const numMatch = String(raw).match(/([^\d]*)(\d+(?:\.\d+)?)(.*)/);
       if (!numMatch) { el.textContent = raw + suffix; return; }
-      const prefix = numMatch[1], target = parseInt(numMatch[2]), inlineSuffix = numMatch[3];
-      if (!target) return;
+      const prefix = numMatch[1], numStr = numMatch[2], target = parseFloat(numStr), inlineSuffix = numMatch[3];
+      if (Number.isNaN(target)) { el.textContent = raw + suffix; return; }
+      const decimals = (numStr.split(".")[1] || "").length;
       const duration = 1500, start = performance.now();
       function update(now) {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = prefix + Math.round(eased * target) + inlineSuffix + suffix;
+        const current = (eased * target).toFixed(decimals);
+        el.textContent = prefix + current + inlineSuffix + suffix;
         if (progress < 1) requestAnimationFrame(update);
       }
       requestAnimationFrame(update);
