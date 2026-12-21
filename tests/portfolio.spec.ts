@@ -110,8 +110,8 @@ test.describe("Skills", () => {
 test.describe("Contact", () => {
   test("contact section has email, phone, and linkedin", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(`a[href^="mailto:"]`)).toBeVisible();
-    await expect(page.locator(`a[href^="tel:"]`)).toBeVisible();
+    await expect(page.locator(`#contact a[href^="mailto:"]`).first()).toBeVisible();
+    await expect(page.locator(`#contact a[href^="tel:"]`).first()).toBeVisible();
     await expect(page.locator("#contact a[href*='linkedin.com']").first()).toBeVisible();
   });
 });

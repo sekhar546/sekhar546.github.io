@@ -25,58 +25,35 @@ import Footer from "../components/Footer.astro";
   <Footer />
 
   <a
-    href="#"
+    href="#home"
     id="scroll-top"
-    class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-lg bg-primary/80 text-white flex items-center justify-center opacity-0 invisible transition-all hover:bg-primary"
+    aria-label="Scroll to top"
+    class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-lg bg-champagne text-obsidian flex items-center justify-center opacity-0 invisible transition-all hover:bg-champagne/90 shadow-lg"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
   </a>
 
   <script>
     try {
       const scrollTop = document.getElementById("scroll-top");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-          scrollTop.style.opacity = "1";
-          scrollTop.style.visibility = "visible";
-        } else {
-          scrollTop.style.opacity = "0";
-          scrollTop.style.visibility = "hidden";
-        }
-      });
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("reveal-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollTop) return;
+          if (window.scrollY > 360) {
+            scrollTop.style.opacity = "1";
+            scrollTop.style.visibility = "visible";
+          } else {
+            scrollTop.style.opacity = "0";
+            scrollTop.style.visibility = "hidden";
+          }
         },
-        { threshold: 0.1 }
+        { passive: true }
       );
-      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("section-reveal-visible");
-              sectionObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.05 }
-      );
-      document.querySelectorAll("section").forEach((el) => {
-        if (!el.classList.contains("reveal")) {
-          el.classList.add("section-reveal");
-          sectionObserver.observe(el);
-        }
-      });
     } catch (e) {
-      console.warn("Page reveal animations failed:", e);
+      console.warn("Page scroll helper failed:", e);
     }
   </script>
 </BaseLayout>

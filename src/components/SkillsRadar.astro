@@ -5,65 +5,67 @@ const radarLabels = resume.radar.labels;
 const radarData = resume.radar.values;
 ---
 
-<section id="skills" class="py-20">
-  <div class="max-w-5xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <div class="flex items-center gap-3 justify-center mb-3">
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#AAFF00,#88CC00);border-radius:1px;box-shadow:0 0 8px rgba(170,255,0,0.4);"></div>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#AAFF00;">// Skills</p>
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#88CC00,#AAFF00);border-radius:1px;box-shadow:0 0 8px rgba(170,255,0,0.4);"></div>
-      </div>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold" style="color:#DDEEFF;">Technical Skills</h2>
+<section id="skills" class="py-16 border-b border-slate-border scroll-mt-16">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-champagne mb-1">Technical Capabilities</p>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-alabaster">
+        Core Stack &amp; Architecture Domains
+      </h2>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-8">
-      {Object.entries(resume.skills).map(([groupName, skills]) => (
-        <div class="bg-surface-light rounded-xl p-6 border border-border">
-          <h3 class="font-heading font-semibold mb-5 text-center" style="color:#AAFF00;">{groupName}</h3>
-          <div class="space-y-4">
-            {skills.map((skill) => (
-              <div>
-                <div class="flex justify-between text-sm mb-1.5">
-                  <span class="text-heading font-medium">{skill.name}</span>
-                  <span class="text-text-dim">{skill.level}/5</span>
-                </div>
-                <div class="h-1.5 rounded-full bg-surface-dark overflow-hidden">
-                  <div
-                    class="h-full rounded-full skill-bar"
-                    style="background:linear-gradient(90deg,#AAFF00,#00F5FF);width:0%;"
-                    data-width={skill.level * 20}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+    <!-- 8-Card Executive Capabilities Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+      {resume.skillCategories.map((group) => (
+        <div class="executive-card bg-slate-surface border border-slate-border rounded-xl p-5 flex flex-col gap-2">
+          <h3 class={`font-mono text-xs font-medium ${group.tone === "ice" ? "text-ice-blue" : "text-champagne"}`}>
+            {group.category}
+          </h3>
+          <p class="text-sm text-pewter leading-relaxed">
+            {group.items.join(" · ")}
+          </p>
         </div>
       ))}
     </div>
 
-    <div class="mt-10 bg-surface-light rounded-xl p-6 border border-border">
-      <h3 class="font-heading font-semibold text-heading mb-5 text-center">Core Competencies & Stack</h3>
-      <div class="grid sm:grid-cols-2 gap-5">
-        {resume.skillCategories.map((group) => (
-          <div class="p-4 rounded-lg bg-surface-dark/60 border border-border">
-            <h4 class="font-heading text-xs font-semibold uppercase tracking-wider mb-3" style="color:#AAFF00;">
-              {group.category}
-            </h4>
-            <div class="flex flex-wrap gap-1.5">
-              {group.items.map((item) => (
-                <span class="px-2 py-1 text-[11px] leading-snug rounded bg-surface-light text-text-muted border border-border">
-                  {item}
-                </span>
+    <!-- Proficiency Bars + Skills Radar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {Object.entries(resume.skills).map(([groupName, skills]) => (
+          <div class="bg-slate-surface rounded-xl p-6 border border-slate-border">
+            <h3 class="font-display font-semibold text-sm text-champagne mb-5">{groupName}</h3>
+            <div class="space-y-4">
+              {skills.map((skill) => (
+                <div>
+                  <div class="flex justify-between gap-2 text-xs mb-1.5">
+                    <span class="text-alabaster font-medium leading-snug">{skill.name}</span>
+                    <span class="font-mono text-text-dim shrink-0 tabular-nums">{skill.level}/5</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-obsidian overflow-hidden">
+                    <div
+                      class="h-full rounded-full skill-bar"
+                      style={`background:linear-gradient(90deg,#D4AF6A,#60A5FA);width:${skill.level * 20}%;`}
+                      data-width={skill.level * 20}
+                    />
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         ))}
       </div>
-    </div>
 
-    <div class="mt-12 bg-surface-light rounded-xl p-6 border border-border max-w-md mx-auto">
-      <h3 class="font-heading font-semibold text-heading mb-4 text-center">Skills Radar</h3>
-      <canvas id="skillsRadar" width="400" height="400" class="max-w-xs mx-auto" data-labels={JSON.stringify(radarLabels)} data-radar={JSON.stringify(radarData)}></canvas>
+      <div class="lg:col-span-5 bg-slate-surface rounded-xl p-6 border border-slate-border flex flex-col items-center justify-center">
+        <h3 class="font-display font-semibold text-sm text-alabaster mb-4">Capability Profile Radar</h3>
+        <canvas
+          id="skillsRadar"
+          width="400"
+          height="360"
+          class="max-w-[360px] w-full mx-auto"
+          data-labels={JSON.stringify(radarLabels)}
+          data-radar={JSON.stringify(radarData)}
+        ></canvas>
+      </div>
     </div>
   </div>
 </section>
@@ -71,65 +73,56 @@ const radarData = resume.radar.values;
 <script>
   (() => {
     try {
-      const canvas = document.getElementById("skillsRadar");
-      if (!canvas || typeof Chart === "undefined") {
-        if (typeof Chart === "undefined") console.warn("Chart.js not loaded");
+      const canvas = document.getElementById("skillsRadar") as HTMLCanvasElement | null;
+      const ChartLib = (window as unknown as { Chart?: new (...args: unknown[]) => unknown }).Chart;
+      if (!canvas || !ChartLib) {
+        if (!ChartLib) console.warn("Chart.js not loaded");
         return;
       }
 
-      const data = JSON.parse(canvas.dataset.radar);
-      const labels = JSON.parse(canvas.dataset.labels);
+      const data = JSON.parse(canvas.dataset.radar || "[]");
+      const labels = JSON.parse(canvas.dataset.labels || "[]");
 
-    new Chart(canvas, {
-      type: "radar",
-      data: {
-        labels,
-        datasets: [{
-          label: "Proficiency",
-          data,
-          backgroundColor: "rgba(170, 255, 0, 0.08)",
-          borderColor: "#AAFF00",
-          borderWidth: 2,
-          pointBackgroundColor: "#AAFF00",
-          pointBorderColor: "#03030D",
-          pointBorderWidth: 2,
-          pointRadius: 4,
-        }],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: 5,
-            ticks: { stepSize: 1, color: "#5A5A80", backdropColor: "transparent" },
-            grid: { color: "rgba(170,255,0,0.07)" },
-            angleLines: { color: "rgba(170,255,0,0.07)" },
-            pointLabels: { color: "#8899AA", font: { family: "'JetBrains Mono', monospace", size: 11 } },
+      new ChartLib(canvas, {
+        type: "radar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Proficiency",
+            data,
+            backgroundColor: "rgba(212, 175, 106, 0.14)",
+            borderColor: "#D4AF6A",
+            borderWidth: 2,
+            pointBackgroundColor: "#D4AF6A",
+            pointBorderColor: "#0B0F17",
+            pointBorderWidth: 2,
+            pointRadius: 4,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          layout: {
+            padding: { left: 18, right: 18, top: 6, bottom: 6 },
+          },
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 5,
+              ticks: { stepSize: 1, color: "#8796AA", backdropColor: "transparent" },
+              grid: { color: "rgba(155, 167, 184, 0.16)" },
+              angleLines: { color: "rgba(155, 167, 184, 0.16)" },
+              pointLabels: {
+                color: "#9BA7B8",
+                font: { family: "'JetBrains Mono', monospace", size: 10 },
+              },
+            },
+          },
+          plugins: {
+            legend: { display: false },
           },
         },
-        plugins: {
-          legend: { display: false },
-        },
-      },
-    });
-
-    const skillBars = document.querySelectorAll(".skill-bar");
-    const barObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const w = parseInt(entry.target.dataset.width);
-            entry.target.style.transition = "width 1s ease-out";
-            entry.target.style.width = w + "%";
-            barObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    skillBars.forEach((bar) => barObserver.observe(bar));
+      });
     } catch (e) {
       console.warn("Skills radar init failed:", e);
     }

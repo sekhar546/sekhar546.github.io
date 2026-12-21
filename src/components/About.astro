@@ -1,59 +1,127 @@
 ---
 import { resume } from "../data/resume";
+
+const stageColor = {
+  ice: "text-ice-blue",
+  champagne: "text-champagne",
+  emerald: "text-emerald-signal",
+};
 ---
 
-<section id="about" class="py-20">
-  <div class="max-w-5xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <div class="flex items-center gap-3 justify-center mb-3">
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#00F5FF,#FF0090);border-radius:1px;box-shadow:0 0 8px rgba(0,245,255,0.4);"></div>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#00F5FF;">// About</p>
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#FF0090,#00F5FF);border-radius:1px;box-shadow:0 0 8px rgba(0,245,255,0.4);"></div>
-      </div>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold" style="color:#DDEEFF;">Background</h2>
-    </div>
-
-    <div class="grid md:grid-cols-5 gap-8 items-start">
-      <div class="md:col-span-2 flex justify-center">
-        <div class="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden" style="border:1px solid rgba(0,245,255,0.25);box-shadow:0 0 30px rgba(0,245,255,0.12),0 0 60px rgba(0,245,255,0.05);">
-          <img src="/assets/profile.webp" alt={resume.name} width="224" height="224" class="w-full h-full object-cover object-center-top" loading="lazy" />
-        </div>
-      </div>
-
-      <div class="md:col-span-3 space-y-4">
-        {resume.summary.map((p) => (
-          <p class="text-text-muted leading-relaxed">{p}</p>
-        ))}
-
-        <div class="flex flex-wrap gap-3 pt-4">
+<section id="about" class="py-16 border-b border-slate-border">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+    <!-- Executive Profile Summary -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-4">
+        <p class="font-mono text-xs uppercase tracking-widest text-champagne mb-1.5">Executive Profile</p>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-alabaster">
+          Architecture Rigor Meets Production Ownership
+        </h2>
+        <div class="flex flex-wrap gap-2 mt-5">
           {resume.domains.map((domain) => (
-            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;background:rgba(0,245,255,0.08);color:#00F5FF;border:1px solid rgba(0,245,255,0.2);">
+            <span class="font-mono text-[11px] font-medium px-3 py-1 rounded-full bg-slate-elevated border border-slate-border text-pewter">
               {domain}
             </span>
           ))}
         </div>
       </div>
+
+      <div class="lg:col-span-8 space-y-3.5 text-sm sm:text-base text-pewter leading-relaxed">
+        {resume.summary.slice(1).map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
     </div>
 
-    <div class="mt-16 bg-surface-light rounded-xl p-6 md:p-8 border border-border">
-      <h3 class="font-heading text-lg font-semibold text-heading mb-4 text-center">Pipeline Architecture Vision</h3>
-      <div class="flex flex-wrap items-center justify-center gap-3 md:gap-6 text-xs md:text-sm">
-        {[
-          { label: "Sources", icon: "📡", color: "text-yellow-400" },
-          { label: "Ingest & CDC", icon: "⬇️", color: "text-primary" },
-          { label: "Bronze / Silver / Gold", icon: "⚙️", color: "text-violet" },
-          { label: "Governance & Catalog", icon: "🛡️", color: "text-accent" },
-          { label: "BI, Risk & RAG", icon: "📊", color: "text-orange-400" },
-        ].map((layer, i, arr) => (
-          <>
-            <div class="flex flex-col items-center gap-1">
-              <span class={layer.color + " text-xl"}>{layer.icon}</span>
-              <span class="font-heading text-text-muted whitespace-nowrap">{layer.label}</span>
+    <!-- Medallion AWS Lakehouse Blueprint -->
+    <div id="architecture" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-champagne mb-1">Reference Architecture</p>
+          <h3 class="font-display font-bold text-2xl text-alabaster">
+            Medallion AWS Lakehouse Blueprint (Authored by Raja)
+          </h3>
+        </div>
+        <a
+          href={`mailto:${resume.email}?subject=Architecture%20Walkthrough%20-%20Medallion%20AWS%20Lakehouse`}
+          class="text-xs font-mono text-champagne hover:underline"
+        >
+          Discuss this architecture with Raja →
+        </a>
+      </div>
+
+      <div class="bg-slate-surface border border-slate-border rounded-2xl p-5 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          {resume.architectureStages.map((stage) => (
+            <div
+              class={`rounded-xl bg-slate-elevated p-4 flex flex-col justify-between gap-4 border ${
+                stage.featured ? "border-champagne/60" : "border-slate-border"
+              }`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class={`font-mono text-[11px] uppercase font-medium ${stageColor[stage.accent]}`}>
+                    {stage.stage}
+                  </span>
+                  <span class={stageColor[stage.accent]} aria-hidden="true">
+                    {stage.icon === "database" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    )}
+                    {stage.icon === "sync" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    )}
+                    {stage.icon === "layers" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    )}
+                    {stage.icon === "shield" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    )}
+                    {stage.icon === "hub" && (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="2"/><line x1="13.5" y1="10.5" x2="17.5" y2="6.5"/><line x1="10.5" y1="10.5" x2="6.5" y2="6.5"/><line x1="13.5" y1="13.5" x2="17.5" y2="17.5"/><line x1="10.5" y1="13.5" x2="6.5" y2="17.5"/></svg>
+                    )}
+                  </span>
+                </div>
+                <p class="font-display font-semibold text-sm text-alabaster">{stage.title}</p>
+                <p class="text-xs text-pewter mt-1.5 leading-relaxed">{stage.description}</p>
+              </div>
+              {stage.ctaHref ? (
+                <a href={stage.ctaHref} class="font-mono text-[11px] text-champagne hover:underline">
+                  {stage.meta}
+                </a>
+              ) : (
+                <span class={`font-mono text-[11px] ${stage.featured ? "text-champagne" : "text-text-dim"}`}>
+                  {stage.meta}
+                </span>
+              )}
             </div>
-            {i < arr.length - 1 && (
-              <div class="hidden md:block w-8 h-px bg-border-light mt-5" />
-            )}
-          </>
+          ))}
+        </div>
+      </div>
+
+      <!-- 3 ADR Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        {resume.adrs.map((adr) => (
+          <article class="executive-card bg-slate-surface border border-slate-border rounded-xl p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs text-champagne">{adr.id} · {adr.domain}</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-elevated text-emerald-signal border border-emerald-signal/25">
+                  {adr.status}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-alabaster">{adr.title}</h4>
+              <p class="text-sm text-pewter leading-relaxed">{adr.summary}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-border flex items-center justify-between gap-2">
+              <span class="text-xs text-text-dim">Owner: Raja S. R. Gajjala</span>
+              <a
+                href={`mailto:${resume.email}?subject=${encodeURIComponent(adr.mailtoSubject)}`}
+                class="text-xs font-mono text-champagne hover:underline whitespace-nowrap"
+              >
+                Ask about this ADR →
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     </div>
