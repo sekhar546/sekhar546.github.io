@@ -14,9 +14,9 @@ Built with Astro + Tailwind CSS, hosted on GitHub Pages.
 
 | Layer | Tool |
 |---|---|
-| Framework | Astro 5 |
+| Framework | Astro 7 |
 | Styling | Tailwind CSS 4 |
-| Charts | Chart.js (dynamic import) |
+| Charts | Chart.js (jsDelivr CDN, loaded in `BaseLayout.astro`) |
 | Tests | Playwright |
 | CI/CD | GitHub Actions |
 
@@ -32,7 +32,7 @@ Follow this sequence for every change, no matter how small:
 - Identify which files will change and why
 
 ### 2. Build
-- Work on the `claudedev` branch — never commit directly to `main` or `development`
+- Create a short-lived feature branch off the latest `main` (e.g. `feat/...`, `fix/...`, `chore/...`, `docs/...`) — never commit directly to `main`
 - All content changes go through `src/data/resume.js`
 - New UI sections get a dedicated component in `src/components/`
 - Wire new components into `src/pages/index.astro`
@@ -46,14 +46,15 @@ Follow this sequence for every change, no matter how small:
   ```
   npm test
   ```
-- All 15 tests must pass — fix any failures before proceeding
+- All 14 tests must pass — fix any failures before proceeding
 - When adding new content (projects, sections), update any hardcoded counts or assertions in `tests/portfolio.spec.ts`
 
 ### 4. Push to Git
 - Stage only the files you changed (never `git add .` blindly)
 - Write a clear commit message: `type: short description`
   - Types: `feat`, `fix`, `chore`, `docs`, `test`
-- Push to `claudedev`, then open a PR to `main`
+- Push the feature branch, then open a PR to `main`
+- After the PR is merged, delete the feature branch (local and remote)
 - Do **not** push directly to `main` — the deploy workflow requires passing PR checks
 
 ---
@@ -62,11 +63,10 @@ Follow this sequence for every change, no matter how small:
 
 ```
 main          ← production (GitHub Pages deploys from here)
-development   ← integration branch
-claudedev     ← active feature/fix work (branch off development)
+<type>/<name> ← short-lived feature/fix branch (branch off main)
 ```
 
-PRs go: `claudedev → development → main`
+PRs go: `<type>/<name> → main`
 
 ---
 
