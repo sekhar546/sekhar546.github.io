@@ -1,104 +1,123 @@
 ---
 import { resume } from "../data/resume";
+
+const toneMap = {
+  champagne: "text-champagne",
+  ice: "text-ice-blue",
+  emerald: "text-emerald-signal",
+  alabaster: "text-alabaster",
+};
 ---
 
-<section id="projects" class="py-20 bg-surface/30">
-  <div class="max-w-5xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <div class="flex items-center gap-3 justify-center mb-3">
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#7700FF,#AA66FF);border-radius:1px;box-shadow:0 0 8px rgba(119,0,255,0.4);"></div>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#AA66FF;">// Projects</p>
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#AA66FF,#7700FF);border-radius:1px;box-shadow:0 0 8px rgba(119,0,255,0.4);"></div>
+<section id="projects" class="py-16 border-b border-slate-border scroll-mt-16">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-champagne mb-1">Selected Architecture Case Studies</p>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-alabaster">
+          {resume.projects.length} Featured Production Systems
+        </h2>
       </div>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold" style="color:#DDEEFF;">Projects & Highlights</h2>
+      <a href="#contact" class="text-xs font-mono text-champagne hover:underline">
+        Request deep-dive walkthrough with Raja →
+      </a>
     </div>
 
-    <div class="flex justify-center gap-3 mb-10 flex-wrap">
+    <div class="flex flex-wrap gap-2.5 mb-8" role="group" aria-label="Filter projects by category">
       {["all", "data", "cloud", "ai"].map((filter) => (
         <button
-          class="filter-btn px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-300"
+          type="button"
+          class={`filter-btn px-4 py-2 text-xs font-mono font-medium rounded-lg border transition-colors ${
+            filter === "all"
+              ? "bg-champagne text-obsidian border-champagne font-semibold"
+              : "bg-slate-surface text-pewter border-slate-border hover:border-champagne/50 hover:text-alabaster"
+          }`}
           data-filter={filter}
+          aria-pressed={filter === "all" ? "true" : "false"}
         >
           {filter === "all" ? "All" : filter === "data" ? "Data Engineering" : filter === "cloud" ? "Cloud" : "AI/ML"}
         </button>
       ))}
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6" id="projects-grid">
-      {resume.projects.map((project, i) => (
-        <div
-          class="project-card bg-surface-light rounded-xl p-6 border border-border transition-all duration-300 flex flex-col"
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" id="projects-grid">
+      {resume.projects.map((project, idx) => (
+        <article
+          class="project-card executive-card bg-slate-surface border border-slate-border rounded-2xl p-6 flex flex-col justify-between gap-5"
           data-category={project.category}
-          style={`animation-delay: ${i * 100}ms;border-color:rgba(255,255,255,0.06);`}
-          onmouseenter="this.style.borderColor='rgba(170,102,255,0.2)';this.style.boxShadow='0 0 20px rgba(119,0,255,0.06)'"
-          onmouseleave="this.style.borderColor='rgba(255,255,255,0.06)';this.style.boxShadow='none'"
         >
-          <div class="mb-3">
-              <span style="padding:3px 10px;font-size:9px;font-weight:600;border-radius:9999px;background:rgba(170,102,255,0.1);color:#AA66FF;border:1px solid rgba(170,102,255,0.2);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;">
-              {project.category === "data" ? "Data Engineering" : project.category === "cloud" ? "Cloud" : "AI/ML"}
-            </span>
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class={`font-mono text-xs font-medium ${toneMap[project.accent] ?? "text-champagne"}`}>
+                {project.domainLabel}
+              </span>
+              <span class={`font-mono text-xs tabular-nums ${toneMap[project.metricTone] ?? "text-alabaster"}`}>
+                {project.metricBadge}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-alabaster">
+              {idx + 1}. {project.title}
+            </h3>
+
+            <p class="text-sm text-pewter leading-relaxed">{project.summary}</p>
+
+            <ul class="space-y-1.5 pt-1">
+              {project.highlights.map((h) => (
+                <li class="flex gap-2 text-xs text-pewter leading-relaxed">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-champagne shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <h3 class="font-heading font-semibold text-heading mb-2">{project.title}</h3>
-          <p class="text-text-muted text-sm mb-4 flex-1">{project.summary}</p>
-          <ul class="space-y-1.5 mb-4">
-            {project.highlights.map((h) => (
-              <li class="flex gap-2 text-xs text-text-muted">
-                <span class="mt-0.5 flex-shrink-0" style="color:#AA66FF;">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+
+          <div class="pt-4 border-t border-slate-border flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              {project.tags.slice(0, 4).map((tag) => (
+                <span class="font-mono text-[11px] text-text-dim px-2 py-0.5 rounded bg-slate-elevated border border-slate-border">
+                  {tag}
                 </span>
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-          <div class="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-border">
-            {project.tags.map((tag) => (
-              <span class="px-2 py-0.5 text-[10px] font-medium rounded bg-surface-dark text-text-dim">{tag}</span>
-            ))}
+              ))}
+            </div>
+            <a
+              href={`mailto:${resume.email}?subject=${encodeURIComponent(project.mailtoSubject)}`}
+              class="text-xs font-mono text-champagne hover:underline whitespace-nowrap"
+            >
+              {project.outreachLabel}
+            </a>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </div>
 </section>
 
 <script>
-  const buttons = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".project-card");
+  try {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const cards = document.querySelectorAll<HTMLElement>(".project-card");
 
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      buttons.forEach((b) => {
-        b.className = "filter-btn px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-300 bg-transparent border-border";
-        b.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:11px;color:#667788;";
-      });
-      btn.className = "filter-btn px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-300";
-      btn.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:11px;background:#AA66FF;color:#000;border-color:#AA66FF;";
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        buttons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute("aria-pressed", String(isActive));
+          b.className = isActive
+            ? "filter-btn px-4 py-2 text-xs font-mono font-semibold rounded-lg border transition-colors bg-champagne text-obsidian border-champagne"
+            : "filter-btn px-4 py-2 text-xs font-mono font-medium rounded-lg border transition-colors bg-slate-surface text-pewter border-slate-border hover:border-champagne/50 hover:text-alabaster";
+        });
 
-      const filter = btn.getAttribute("data-filter");
-      cards.forEach((card, i) => {
-        const match = filter === "all" || card.getAttribute("data-category") === filter;
-        if (match) {
-          card.style.display = "flex";
-          card.style.opacity = "0";
-          card.style.transform = "translateY(10px)";
-          requestAnimationFrame(() => {
-            card.style.transition = "opacity 0.3s ease, transform 0.3s ease";
-            card.style.opacity = "1";
-            card.style.transform = "translateY(0)";
-          });
-        } else {
-          card.style.opacity = "0";
-          card.style.transform = "translateY(10px)";
-          setTimeout(() => { card.style.display = "none"; }, 200);
-        }
+        cards.forEach((card) => {
+          const match = filter === "all" || card.getAttribute("data-category") === filter;
+          card.style.display = match ? "flex" : "none";
+        });
       });
     });
-  });
-
-  // Apply active style to the initial "all" button on page load
-  const initialBtn = document.querySelector('.filter-btn[data-filter="all"]');
-  if (initialBtn) {
-    initialBtn.className = "filter-btn px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-300";
-    initialBtn.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:11px;background:#AA66FF;color:#000;border-color:#AA66FF;";
+  } catch (e) {
+    console.warn("Project filter init failed:", e);
   }
 </script>

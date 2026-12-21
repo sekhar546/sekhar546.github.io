@@ -2,56 +2,45 @@
 import { resume } from "../data/resume";
 ---
 
-<section id="education" class="py-20">
-  <div class="max-w-5xl mx-auto px-4">
-    <div class="text-center mb-12">
-      <div class="flex items-center gap-3 justify-center mb-3">
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#00F5FF,#FF0090);border-radius:1px;box-shadow:0 0 8px rgba(0,245,255,0.4);"></div>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#00F5FF;">// Education</p>
-        <div style="width:28px;height:2px;background:linear-gradient(90deg,#FF0090,#00F5FF);border-radius:1px;box-shadow:0 0 8px rgba(0,245,255,0.4);"></div>
-      </div>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold" style="color:#DDEEFF;">Education</h2>
-    </div>
+<section id="education" class="py-12">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+      {resume.education.map((edu) => (
+        <div class="bg-slate-elevated border border-slate-border rounded-xl p-5 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <p class="font-mono text-xs text-champagne uppercase tracking-wider">Education</p>
+            <h2 class="font-display font-semibold text-base text-alabaster mt-1">{edu.degree}</h2>
+            <p class="text-sm text-pewter mt-0.5">{edu.institution}, {edu.location}</p>
+            <p class="font-mono text-xs text-text-dim mt-1">{edu.period}</p>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-champagne shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+      ))}
 
-    <div class="flex justify-center">
-      <div class="flex flex-col gap-4 w-full max-w-xl">
-        {resume.education.map((edu) => (
-          <div class="bg-surface-light rounded-xl p-6 border transition-all" style="border-color:rgba(255,255,255,0.06);" onmouseenter="this.style.borderColor='rgba(0,245,255,0.2)';this.style.boxShadow='0 0 20px rgba(0,245,255,0.05)'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.06)';this.style.boxShadow='none'">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(0,245,255,0.08);border:1px solid rgba(0,245,255,0.2);">
-                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;color:#00F5FF;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-              </div>
-              <div class="flex-1">
-                <h3 class="font-heading font-semibold" style="color:#DDEEFF;">{edu.degree}</h3>
-                <p class="text-sm font-medium" style="color:#00F5FF;">{edu.field}</p>
-                <p class="text-text-muted text-sm mt-1">{edu.institution}</p>
-                <div class="flex items-center gap-2 text-text-dim text-xs mt-2">
-                  <span>{edu.location}</span>
-                  <span class="w-1 h-1 rounded-full bg-text-dim" />
-                  <span>{edu.period}</span>
-                </div>
-              </div>
-            </div>
+      {resume.languages && resume.languages.length > 0 && (
+        <div class="bg-slate-elevated border border-slate-border rounded-xl p-5 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <p class="font-mono text-xs text-champagne uppercase tracking-wider">Languages</p>
+            <p class="font-display font-semibold text-base text-alabaster mt-1">
+              {resume.languages.join(" · ")}
+            </p>
+            <p class="text-sm text-pewter mt-0.5">
+              Based in {resume.location} · Evaluating Principal &amp; Lead Data Architect roles
+            </p>
           </div>
-        ))}
-        {resume.languages && resume.languages.length > 0 && (
-          <div class="bg-surface-light rounded-xl p-5 border transition-all" style="border-color:rgba(255,255,255,0.06);">
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <span class="font-heading text-xs font-semibold uppercase tracking-wider text-text-dim mr-1">
-                Languages
-              </span>
-              {resume.languages.map((lang) => (
-                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:4px 12px;border-radius:9999px;background:rgba(0,245,255,0.08);color:#00F5FF;border:1px solid rgba(0,245,255,0.2);">
-                  {lang}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-ice-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 8l6 6" />
+            <path d="M4 14l6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="M22 22l-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
+        </div>
+      )}
     </div>
   </div>
 </section>

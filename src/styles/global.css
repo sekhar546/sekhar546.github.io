@@ -1,91 +1,128 @@
-@import "https://fonts.cdnfonts.com/css/blanka";
-@import "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap";
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Blanka", sans-serif;
-  --font-heading: "JetBrains Mono", monospace;
-  --font-body: "Inter", system-ui, sans-serif;
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Palette */
-  --color-cyan:         #00F5FF;
-  --color-cyan-dim:     rgba(0, 245, 255, 0.18);
-  --color-pink:         #FF0090;
-  --color-pink-mid:     #FF4DAA;
-  --color-pink-dim:     rgba(255, 0, 144, 0.14);
-  --color-violet:       #7700FF;
-  --color-violet-mid:   #AA66FF;
-  --color-violet-dim:   rgba(119, 0, 255, 0.26);
-  --color-green:        #AAFF00;
-  --color-green-dim:    rgba(170, 255, 0, 0.09);
+  /* Executive Dark Authority palette (from Stitch Option 1) */
+  --color-obsidian: #0B0F17;
+  --color-slate-surface: #121824;
+  --color-slate-elevated: #182132;
+  --color-slate-border: #263248;
+  --color-alabaster: #F3F5F8;
+  --color-pewter: #9BA7B8;
+  --color-champagne: #D4AF6A;
+  --color-champagne-dim: #A68649;
+  --color-ice-blue: #60A5FA;
+  --color-emerald-signal: #34D399;
 
-  /* Surfaces */
-  --color-bg:             #03030D;
-  --color-surface:        #07070F;
-  --color-surface-dark:   #03030D;
-  --color-surface-light:  #0C0C1A;
-  --color-surface-lighter:#111128;
-
-  /* Legacy aliases (keep so existing Tailwind classes don't break) */
-  --color-primary:      #00F5FF;
-  --color-primary-dark: #00C5D5;
-  --color-primary-light:#33F7FF;
-  --color-accent:       #AAFF00;
-  --color-accent-dark:  #88CC00;
-  --color-violet-dark:  #5500CC;
-
-  /* Text */
-  --color-text:         #DDEEFF;
-  --color-text-muted:   #8899AA;
-  --color-text-dim:     #5A5A80;
-  --color-heading:      #DDEEFF;
-
-  /* Borders */
-  --color-border:       rgba(255, 255, 255, 0.06);
-  --color-border-light: rgba(255, 255, 255, 0.10);
+  /* Semantic aliases */
+  --color-surface-dark: #0B0F17;
+  --color-surface: #121824;
+  --color-surface-light: #182132;
+  --color-surface-lighter: #1E293D;
+  --color-border: #263248;
+  --color-border-light: #334155;
+  --color-heading: #F3F5F8;
+  --color-text: #F3F5F8;
+  --color-text-muted: #9BA7B8;
+  --color-text-dim: #8796AA;
+  --color-primary: #D4AF6A;
+  --color-primary-dark: #B9924A;
+  --color-accent: #34D399;
 }
 
-/* Glow utilities */
-:root {
-  --glow-cyan:   0 0 25px rgba(0,245,255,0.95),   0 0 55px rgba(0,245,255,0.55);
-  --glow-pink:   0 0 25px rgba(255,0,144,0.85),   0 0 50px rgba(255,0,144,0.40);
-  --glow-green:  0 0 20px rgba(170,255,0,0.80),   0 0 45px rgba(170,255,0,0.35);
-  --glow-violet: 0 0 20px rgba(119,0,255,0.80),   0 0 45px rgba(119,0,255,0.35);
+@layer base {
+  html {
+    background-color: #0B0F17;
+    color: #F3F5F8;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #0B0F17;
+    color: #F3F5F8;
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D4AF6A;
+    outline-offset: 2px;
+  }
 }
 
-/* Nebula orb drift animation */
-@keyframes nebula-drift-a {
-  0%, 100% { transform: translate(0, 0); }
-  50%       { transform: translate(18px, -14px); }
-}
-@keyframes nebula-drift-b {
-  0%, 100% { transform: translate(0, 0); }
-  50%       { transform: translate(-16px, 20px); }
-}
-@keyframes nebula-drift-c {
-  0%, 100% { transform: translate(0, 0); }
-  50%       { transform: translate(12px, 16px); }
-}
-@keyframes nebula-drift-d {
-  0%, 100% { transform: translate(0, 0); }
-  50%       { transform: translate(-20px, -10px); }
+/* Subtle executive grid accent for hero / architecture band */
+.executive-grid {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 85% 15%, rgba(212, 175, 106, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 15% 0%, rgba(96, 165, 250, 0.07), transparent 60%);
 }
 
-html { background-color: #03030D; color: #DDEEFF; }
+/* Scroll-reveal: opt in to motion so reduced-motion users always see final state */
+.reveal,
+.section-reveal {
+  opacity: 1;
+  transform: none;
+}
 
-/* Scroll-reveal (keep existing) */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-.reveal-visible { opacity: 1; transform: translateY(0); }
-.section-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
-.section-reveal-visible { opacity: 1; transform: translateY(0); }
-
-/* Glow border utility */
-.glow-border { transition: box-shadow 0.3s ease; }
-.glow-border:hover { box-shadow: 0 0 20px rgba(0, 245, 255, 0.08); }
-
-/* Gradient text */
-.gradient-text { background: linear-gradient(135deg, #00F5FF, #7700FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .section-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 /* Typing cursor */
-.typing-cursor { animation: blink 1s step-end infinite; }
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.typing-cursor {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typing-cursor {
+    animation: blink 1s step-end infinite;
+  }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Tabular numbers helper for KPI metrics & phone numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card hover elevation without layout shift */
+.executive-card {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.executive-card:hover {
+  border-color: rgba(212, 175, 106, 0.45);
+}
+
+/* Keep <details> disclosure clean and accessible */
+summary::-webkit-details-marker {
+  display: none;
+}
