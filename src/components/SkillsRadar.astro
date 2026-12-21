@@ -21,8 +21,8 @@ const radarData = resume.radar.values;
           <h3 class={`font-mono text-xs font-medium ${group.tone === "ice" ? "text-ice-blue" : "text-champagne"}`}>
             {group.category}
           </h3>
-          <p class="text-sm text-pewter leading-relaxed">
-            {group.items.join(" · ")}
+          <p class="text-sm text-pewter leading-relaxed text-justify">
+            {group.items.join(group.items.some((item) => item.includes(",")) ? "; " : ", ")}
           </p>
         </div>
       ))}
