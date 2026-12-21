@@ -60,7 +60,7 @@ const toneMap = {
               {idx + 1}. {project.title}
             </h3>
 
-            <p class="text-sm text-pewter leading-relaxed">{project.summary}</p>
+            <p class="text-sm text-pewter leading-relaxed text-justify">{project.summary}</p>
 
             <ul class="space-y-1.5 pt-1">
               {project.highlights.map((h) => (
@@ -68,7 +68,7 @@ const toneMap = {
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-champagne shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  <span>{h}</span>
+                  <span class="text-justify">{h}</span>
                 </li>
               ))}
             </ul>
